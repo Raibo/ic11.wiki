@@ -4,6 +4,7 @@ It's purpose is to simplify development of in-game scripts and also make more co
 The language support things like:
 * basic branch and cycle instructions like if/then/else, for/while
 * function calls and return values
+* comments (single-line and multi-line)
 * arrays
 * device pin aliases
 * referencing device pins by index (e.g. `var pressure = Pins[currentPinIdx].Pressure`)
