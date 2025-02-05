@@ -26,7 +26,7 @@ real Method1()
     return 2;
 }
 
-real Method2(input)
+void Method2(input)
 {
     Base.Setting = input;
 }
