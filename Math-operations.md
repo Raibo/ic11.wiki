@@ -10,7 +10,7 @@ Binary:
 * `-`
 * `*`
 * `/`
-* `%` - modulo
+* `%` - modulo (see ic10 `mod`)
 * `==`
 * `!=`
 * `>`
@@ -26,7 +26,7 @@ Binary:
 * `^` - bitwise XOR (can only be used for boolean logic if all truthful numbers are exactly `1`)
 
 Ternary:
-* `?` - select, e.g. `a = b ? c : d`, if b is `true`, then the result is `c`, otherwise `d`.
+* `?` - select, e.g. `a = b ? c : d`, if b is `true`, then the result is `c`, otherwise `d`. (see ic10 `select`)
 * `~=`, `~==` - approximately equal, e.g. `areEqual = a ~= b : 0.1` will count `a` and `b` equal up until they differ more than by 10%. (see ic10 `sap`)
 * `~!=` - approximately not equal. The exact opposite of "approximately equal". (see ic10 `sna`)
 
