@@ -33,7 +33,7 @@ void Main()
     // infinite cycle
     while(true)
     {
-        // no point doing this again until the next tick comes
+        // no point repeating the following code until the next tick comes
         yield;
 
         // various read operations
