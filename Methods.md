@@ -12,7 +12,14 @@ If a method does not return value, it may call a `return` statement (without a v
 Method `Main` must always exist in any program, have no return value (`void`) and have no parameters.  
 Any program will begin at `Main`.  
 
-Syntax: `(void|real) <MethodName>([<ParamName1>[, <ParamName2>[,...]]])`
+Syntax:  
+```
+(void|real) <MethodName>([<ParamName1>[, <ParamName2>[,...]]])
+{
+    <Method code>
+}
+```
+Example:
 ```
 void Main()
 {
