@@ -38,6 +38,7 @@ To invoke a native math operation, simply use it's ic10 name in code and provide
 ```
 var squareRoot = sqrt(a);
 var angle = atan2(y, x);
+var randomNumber = rand();
 ```
 
 `sleep(seconds);`, `yield;`, `hcf;` are also supported.
