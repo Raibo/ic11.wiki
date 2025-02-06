@@ -39,10 +39,10 @@ void Main()
         // various read operations
         var setting = Base.Setting;
         var pressure = Pins[setting].Pressure;
-        var isOverpressure = pressure > ControlSensor.Pressure;
+        var isUnderpressured = pressure <= ControlSensor.Pressure;
 
         // Write operation
-        Pump.On = !isOverpressure;  // The pump is on only when isOverpressure is false, due to NOT operation (!)
+        Pump.On = isUnderpressured;  // The pump is on only when isUnderpressured is true, so only when underpressured.
     }
 }
 ```
@@ -52,4 +52,11 @@ However, this will not make the resulting ic10 assembly any shorter, but may hur
 Still, this is an example of the mechanics of expressions and how you can nest them.  
 ```
 var pressure = Pins[Base.Setting].Pressure;
+```
+
+You can go even further to the extreme and write it all in a single line.  
+Again, this will make the code somewhat harder to read in this case, but can be used in other cases.  
+Remember, you don't need to save on the code lines in ic11, and the compilation result of the following code is the same.  
+```
+Pump.On = Pins[Base.Setting].Pressure <= ControlSensor.Pressure;
 ```
