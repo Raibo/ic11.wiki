@@ -62,7 +62,7 @@ Remember, you don't need to save on the code lines in ic11, and the compilation 
 Pump.On = Pins[Base.Setting].Pressure <= ControlSensor.Pressure;
 ```
 
-## Slot, Stack, Reagent
+## Stack, Slot, Reagent
 In Stationeers, devices may contain slots, stack and reagents.  
 The ic10 language gives access to these aspects of devices.  
 
