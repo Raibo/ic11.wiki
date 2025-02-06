@@ -21,9 +21,9 @@ Binary:
 * `>>`, `>>l` - logic right shift
 * `<<a` - arithmetic left shift
 * `>>a` - arithmetic right shift
-* `&` - bitwise AND
-* `|` - bitwise OR
-* `^` - bitwise XOR
+* `&` - bitwise AND (can be used for boolean logic)
+* `|` - bitwise OR (can be used for boolean logic)
+* `^` - bitwise XOR (can only be used for boolean logic if all truthful numbers are exactly `1`)
 
 Ternary:
 * `?` - select, e.g. `a = b ? c : d`, if b is `true`, then the result is `c`, otherwise `d`.
