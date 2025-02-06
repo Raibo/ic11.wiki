@@ -1,0 +1,43 @@
+## Operators
+ic11 provides a variety of operators.  
+Unary:  
+* `-` - negative (e.g. `-1`, `-variable`)
+* `!` - logic NOT
+* `~` - bitwise NOT
+
+Binary:
+* `+`
+* `-`
+* `*`
+* `/`
+* `%` - modulo
+* `==`
+* `!=`
+* `>`
+* `>=`
+* `<`
+* `<=`
+* `<<`, `<<l` - logic left shift
+* `>>`, `>>l` - logic right shift
+* `<<a` - arithmetic left shift
+* `>>a` - arithmetic right shift
+* `&` - bitwise AND
+* `|` - bitwise OR
+* `^` - bitwise XOR
+
+Ternary:
+* `?` - select, e.g. `a = b ? c : d`, if b is `true`, then the result is `c`, otherwise `d`.
+* `~=`, `~==` - approximately equal, e.g. `areEqual = a ~= b : 0.1` will count `a` and `b` equal up until they differ more than by 10%. (see ic10 `sap`)
+* `~!=` - approximately not equal. The exact opposite of "approximately equal". (see ic10 `sna`)
+
+
+## ic10 native operations
+ic10 language contains great many various math operations, e.g. `sin`, `abs`, `sqrt`, etc.  
+ic11 language supports them all.  
+To invoke a native math operation, simply use it's ic10 name in code and provide parameters in parenthesis.  
+```
+var squareRoot = sqrt(a);
+var angle = atan2(y, x);
+```
+
+`sleep(seconds);`, `yield;`, `hcf;` are also supported.
