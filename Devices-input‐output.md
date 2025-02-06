@@ -40,6 +40,7 @@ void Main()
         var setting = Base.Setting;
         var pressure = Pins[setting].Pressure;
         var isUnderpressured = pressure <= ControlSensor.Pressure;
+        var isPin5Set = Pins[5].IsSet;  // Returns true if the given pin actually points to something
 
         // Write operation
         Pump.On = isUnderpressured;  // The pump is on only when isUnderpressured is true, so only when underpressured.
@@ -59,4 +60,46 @@ Again, this will make the code somewhat harder to read in this case, but can be 
 Remember, you don't need to save on the code lines in ic11, and the compilation result of the following code is the same.  
 ```
 Pump.On = Pins[Base.Setting].Pressure <= ControlSensor.Pressure;
+```
+
+## Slot, Stack, Reagent
+In Stationeers, devices may contain slots, stack and reagents.  
+The ic10 language gives access to these aspects of devices.  
+
+Here are examples of accessing these aspects using ic11.  
+
+Stack:  
+```
+var a = Base.Stack[0];
+var a = PinAliasDevice.Stack[0];
+var a = Pins[0].Stack[0];
+var a = DeviceWithId(deviceId).Stack[0];
+
+Base.Stack[0] = a; // Works the same way for the other stack access methods
+
+Base.Stack.Clear();
+DeviceWithId(deviceId).Stack.Clear();
+```
+
+Slot:  
+```
+// Read
+var a = Base.Slots[0].Occupied;
+var a = PinAliasDevice.Slots[0].Occupied;
+var a = Pins[0].Slots[0].Occupied;
+var a = DevicesOfType("StructureGasSensor").Slots[0].Occupied.Minimum;
+var a = DevicesOfType("StructureGasSensor").WithName("MyGasSensor").Slots[0].Occupied.Minimum;
+
+// Slot write operations are rarely (if at all) useful, but still supported.
+Base.Slots[0].Activate = true;
+DevicesOfType("AppliancePlantGeneticAnalyzer").Slots[0].Activate = true;
+    // Writing to slots in batch with name constraint is not supported by ic10 at the time this is written.
+```
+
+Reagent:  
+(Reagent read modes are Contents, Required, Recipe, Source)
+```
+// Only read is supported, but writing does not make sense in this case
+var a = Furnace.Reagent["Silver"].Contents // Reads how many "Silver" is currently inside the furnace
+var a = Autholathe.Reagent["Silver"].Source // Reads what item needs to be inserted to get "Silver", in this case - "ItemSilverIngot"
 ```
