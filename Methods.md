@@ -2,7 +2,9 @@ A method represents a reusable piece of code.
 
 A method may have a return value and parameters.  
 Return value represents the result of a method's execution.  
+
 Parameters are values that are given to the method's code at the start of it's execution.  
+Parameters are passed by value, so that the value of a variable will not change on the calling side, even if it is changed inside the method.
 
 If a method does return value, it must call a `return` statement with a value.  
 There must be no possible way for such a method to end without calling a `return` statement.  
