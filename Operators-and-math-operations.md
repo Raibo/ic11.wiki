@@ -26,8 +26,13 @@ Binary:
 * `^` - bitwise XOR (can only be used for boolean logic if all truthful numbers are exactly `1`)
 
 Ternary:
-* `?` - select, e.g. `a = b ? c : d`, if b is `true`, then the result is `c`, otherwise `d`. (see ic10 `select`)
-* `~=`, `~==` - approximately equal, e.g. `areEqual = a ~= b : 0.1` will count `a` and `b` equal up until they differ more than by 10%. (see ic10 `sap`)
+* `?` - select, e.g. `a = b ? c : d`, if b is `true`, then the result is `c`, otherwise `d`.  
+Note that _both_ `c` and `d` will be calculated beforehand, which matters if they are expressions. If you need only one of them be calculated, use `if`.    
+(see ic10 `select`)  
+* `~=`, `~==` - approximately equal, e.g. `areEqual = a ~= b : 0.1` will consider `a` and `b` equal up until they differ more than by 10%. (10% because `c` = 0.1 in this example)  
+That 10% is calculated from the largest absolute value between the two. E.g. `a` = -100, `b` = 10, the 10% will be calculated using `abs(a)`, so 10.  
+For example, `100 ~= 90 : 0.1` is `true` or `1`, because the biggest number is 100, then tolerance 100 * 0.1 = 10, and the difference between 100 and 90 is not more than 10.  
+(see ic10 `sap`)  
 * `~!=` - approximately not equal. The exact opposite of "approximately equal". (see ic10 `sna`)
 
 
